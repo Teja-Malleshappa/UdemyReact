@@ -2,6 +2,7 @@ import { useState } from "react";
 import { CONCEPT_NAMES } from "../data";
 import ConceptButton from "./ConceptButton";
 import { EXAMPLES } from "../data";
+import Section from "./Section";
 
 const Examples = () => {
   const [selectedConcept, setSelectedConcept] = useState();
@@ -24,20 +25,24 @@ const Examples = () => {
   }
 
   return (
-    <main id="examples">
-      <h2>Examples</h2>
+    <Section
+      title="Examples"
+      id="examples"
+      wrapperElement="menu"
+      tabContent={<div id="tab-content">{tabContent}</div>}
+    >
       <menu>
         {CONCEPT_NAMES?.map((conceptName) => (
           <ConceptButton
             key={conceptName}
-            
             onSelect={() => handleClick(conceptName)}
             isActive={selectedConcept === conceptName.toLowerCase()}
-          >{conceptName}</ConceptButton>
+          >
+            {conceptName}
+          </ConceptButton>
         ))}
       </menu>
-      <div id="tab-content">{tabContent}</div>
-    </main>
+    </Section>
   );
 };
 

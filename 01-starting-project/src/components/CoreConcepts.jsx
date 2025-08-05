@@ -1,16 +1,16 @@
 import { CORE_CONCEPTS } from "../data";
 import CoreConceptCard from "./CoreConceptCard";
+import Section from "./Section";
 
 const CoreConcepts = () => {
   return (
-    <main id="core-concepts">
-      <h2>Core Concepts</h2>
+    <Section title="Core Concepts" id="core-concepts" claslName="something">
       <ul>
         {CORE_CONCEPTS?.map((concept) => (
           <CoreConceptCard key={concept.title} {...concept} />
         ))}
       </ul>
-    </main>
+    </Section>
   );
 };
 
